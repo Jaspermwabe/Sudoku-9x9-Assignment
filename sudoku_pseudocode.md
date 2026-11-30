@@ -1,4 +1,4 @@
-Sudoku Assignment — Pseudocode
+Sudoku Assignment[9x9] — Pseudocode
 
 Helper Functions (used everywhere)
 
