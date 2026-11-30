@@ -1,5 +1,4 @@
 """
-Sudoku Assignment (Simplified Version - FIXED)
 1. Check if a puzzle is a standard Sudoku
 2. Solve it with backtracking and constraint propagation
 """
@@ -100,7 +99,6 @@ def check_standard_sudoku(grid):
                 return False, "invalid value " + str(v)
 
     # 3. check no number repeats in any row, column or box
-    # FIX: temporarily remove the number first, otherwise is_ok
     # sees the number inside its own cell and always says "repeat"
     for r in range(9):
         for c in range(9):
@@ -113,7 +111,7 @@ def check_standard_sudoku(grid):
                     return False, "a digit repeats in a row, column or box"
 
     # 4. check there is exactly one solution
-    copy = [row[:] for row in grid]   # work on a copy so we don't change the original
+    copy = [row[:] for row in grid]   # Do this check on a copy so no changes are made to the original
     n = count_solutions(copy)
     if n == 0:
         return False, "no solution"
@@ -145,7 +143,7 @@ def solve_backtracking(grid):
                 backtracks += 1
         return False
 
-    # FIX: always return a 3-value tuple so the caller can unpack it
+    # return a 3-value tuple so it can be unpacked
     if solve():
         return grid, calls, backtracks
     return None, calls, backtracks
@@ -154,7 +152,7 @@ def solve_backtracking(grid):
 # ---------------- Task 2b: solve with constraint propagation ----------------
 def solve_constraint_propagation(grid):
     """
-    Simple version: fill in every cell that has only ONE possible number,
+    Fill in every cell that has only ONE possible number,
     and repeat until nothing changes. If the puzzle isn't solved after that,
     we fall back to guessing with backtracking.
     """
