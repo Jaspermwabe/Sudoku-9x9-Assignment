@@ -6,7 +6,7 @@ Built is_ok (checks row, column, and 33 box legality), find_empty (locates the n
 and is_valid_solution (verifies a completed board has no empty cells or rule conflicts).
 
 2. Task 1 — Standard Sudoku Validation (check_standard_sudoku):
-Checks that the board is 99, contains integers 0–9, has no duplicate non-zero digits in any row/column/box,
+Checks that the board is 9x9, contains integers 0–9, has no duplicate non-zero digits in any row/column/box,
 and uses count_solutions (stopping early at 2) to confirm a unique solution (n == 1) on a copy of the grid.
 
 3. Task 2a — Backtracking Solver (solve_backtracking):
